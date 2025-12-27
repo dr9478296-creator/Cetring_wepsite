@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Royal Catering Services - Rajasthan</title>
+    <style>
+        /* --- CSS (Design & Styling) --- */
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #fff5e6; /* Cream color background */
+            color: #333;
+        }
+
+        /* Header Section */
+        header {
+            background: linear-gradient(135deg, #d35400, #c0392b); /* Rajasthani Red/Orange */
+            color: white;
+            text-align: center;
+            padding: 2rem 1rem;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+            border-bottom: 5px solid #f1c40f; /* Gold Border */
+        }
+
+        .logo {
+            font-size: 2.5rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            text-shadow: 2px 2px 4px #000;
+            margin-bottom: 10px;
+        }
+
+        .shayari-top {
+            font-size: 1.2rem;
+            font-style: italic;
+            background: rgba(0,0,0,0.2);
+            display: inline-block;
+            padding: 10px 20px;
+            border-radius: 20px;
+            margin-top: 10px;
+            border: 1px solid #f1c40f;
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 600px;
+            margin: 30px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            border-top: 5px solid #d35400;
+        }
+
+        h2 {
+            text-align: center;
+            color: #d35400;
+            margin-bottom: 20px;
+        }
+
+        /* Form Styling */
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+            color: #555;
+        }
+
+        input, textarea, select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            box-sizing: border-box; /* Ensures padding doesn't affect width */
+            font-size: 1rem;
+        }
+
+        input:focus {
+            border-color: #d35400;
+            outline: none;
+        }
+
+        .price-display {
+            background-color: #ffeaa7;
+            padding: 15px;
+            text-align: center;
+            border-radius: 5px;
+            font-weight: bold;
+            color: #d35400;
+            margin-top: 10px;
+            border: 1px dashed #d35400;
+        }
+
+        button {
+            width: 100%;
+            background-color: #27ae60; /* WhatsApp Green */
+            color: white;
+            padding: 15px;
+            border: none;
+            border-radius: 5px;
+            font-size: 1.2rem;
+            cursor: pointer;
+            margin-top: 20px;
+            font-weight: bold;
+            transition: background 0.3s;
+        }
+
+        button:hover {
+            background-color: #219150;
+        }
+
+        /* Footer Shayari Popup */
+        #success-msg {
+            display: none;
+            margin-top: 20px;
+            text-align: center;
+            padding: 20px;
+            background: #fff0f0;
+            border: 2px solid #d35400;
+            border-radius: 10px;
+        }
+        
+        .footer-shayari {
+            color: #c0392b;
+            font-size: 1.1rem;
+            font-weight: bold;
+            font-family: cursive;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            font-size: 0.9rem;
+            color: #777;
+            margin-top: 20px;
+        }
+
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">⚜️ Royal Catering Services ⚜️</div>
+        <div class="shayari-top">
+            "Kesariya Balam Aavo Ni, Padharo Mhare Des... <br>
+            Aapki Khushi, Hamara Uddesh!" 🙏
+        </div>
+    </header>
+
+    <div class="container">
+        <h2>🎉 Catering Booking Form 🎉</h2>
+        <p style="text-align: center; font-size: 0.9rem; color: #666;">Form bhariye aur turant WhatsApp pe confirmation payein.</p>
+        
+        <form id="bookingForm" onsubmit="sendToWhatsapp(event)">
+            <div class="form-group">
+                <label for="name">Aapka Shubh Naam (Name):</label>
+                <input type="text" id="name" placeholder="Yahan naam likhein..." required>
+            </div>
+
+            <div class="form-group">
+                <label for="phone">Mobile Number (Jisse hum sampark karein):</label>
+                <input type="tel" id="phone" placeholder="Example: 9876543210" required>
+            </div>
+
+            <div class="form-group">
+                <label for="date">Kis Tarikh ko Ladke Chahiye?</label>
+                <input type="date" id="date" required>
+            </div>
+
+            <div class="form-group">
+                <label for="location">Location (Kahan aana hai?):</label>
+                <textarea id="location" rows="2" placeholder="Pura pata yahan likhein..." required></textarea>
+            </div>
+
+            <div class="form-group">
+                <label for="boys">Kitne Ladke Chahiye? (Rate: ₹500/ladka)</label>
+                <input type="number" id="boys" min="1" value="1" oninput="calculateTotal()" required>
+            </div>
+
+            <div class="price-display">
+                Total Kharcha: ₹<span id="totalPrice">500</span>
+            </div>
+
+            <button type="submit">✅ Book Now on WhatsApp</button>
+        </form>
+
+        <div id="success-msg">
+            <h3>Dhanyavaad Sa! 🙏</h3>
+            <p class="footer-shayari">
+                "Hukam aapka sir aankhon par,<br>
+                Hum aayenge waqt par, taiyaar rehna dar par!" 
+            </p>
+            <p>Humein aapka message mil gaya hai. Hum jald hi reply karenge.</p>
+        </div>
+    </div>
+
+    <footer>
+        &copy; 2024 Royal Catering Services | Contact: 9664174658
+    </footer>
+
+    <script>
+        // Price Calculation Logic
+        function calculateTotal() {
+            const boys = document.getElementById('boys').value;
+            const rate = 500;
+            const total = boys * rate;
+            document.getElementById('totalPrice').innerText = total;
+        }
+
+        // WhatsApp Sending Logic
+        function sendToWhatsapp(event) {
+            event.preventDefault(); // Form ko refresh hone se rokta hai
+
+            // Values uthana
+            const name = document.getElementById('name').value;
+            const phone = document.getElementById('phone').value;
+            const date = document.getElementById('date').value;
+            const location = document.getElementById('location').value;
+            const boys = document.getElementById('boys').value;
+            const total = document.getElementById('totalPrice').innerText;
+
+            // WhatsApp Message banana
+            const myNumber = "919664174658"; // Aapka number with country code
+            
+            const message = 
+`*🙏 Ram Ram Sa! New Catering Booking 🙏*
+
+👤 *Naam:* ${name}
+📞 *Grahak ka Number:* ${phone}
+📅 *Tarikh:* ${date}
+📍 *Location:* ${location}
+🤵 *Ladke Chahiye:* ${boys}
+💰 *Total Kharcha:* ₹${total}
+
+Sa, kripya batayein ladke available hain ya nahi?`;
+
+            // WhatsApp URL create karna
+            const whatsappURL = `https://wa.me/${myNumber}?text=${encodeURIComponent(message)}`;
+
+            // Success message dikhana aur form chupana
+            document.getElementById('bookingForm').style.display = 'none';
+            document.getElementById('success-msg').style.display = 'block';
+
+            // WhatsApp kholna (Nayi window mein)
+            window.open(whatsappURL, '_blank');
+        }
+    </script>
+</body>
+</html>
